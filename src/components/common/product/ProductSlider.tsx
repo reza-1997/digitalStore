@@ -81,7 +81,7 @@ export const ProductSlider = ({
                     backdropFilter: 'blur(4px)',
                     color: theme.palette.text.primary,
 
-                    display: 'flex',
+                    display: products.length > 1 ? 'flex' : 'none',
                     alignItems: 'center',
                     justifyContent: 'center',
 
@@ -98,6 +98,26 @@ export const ProductSlider = ({
                     '&.swiper-button-disabled': {
                         opacity: 0.35,
                         pointerEvents: 'none',
+                    },
+                },
+                '@media (min-width: 480px)': {
+                    '& .slider-prev, & .slider-next': {
+                        display: products.length > 2 ? 'flex' : 'none',
+                    },
+                },
+                '@media (min-width: 768px)': {
+                    '& .slider-prev, & .slider-next': {
+                        display: products.length > 3 ? 'flex' : 'none',
+                    },
+                },
+                '@media (min-width: 1024px)': {
+                    '& .slider-prev, & .slider-next': {
+                        display: products.length > 4 ? 'flex' : 'none',
+                    },
+                },
+                '@media (min-width: 1280px)': {
+                    '& .slider-prev, & .slider-next': {
+                        display: products.length > 5 ? 'flex' : 'none',
                     },
                 },
 

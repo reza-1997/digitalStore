@@ -27,6 +27,7 @@ interface ProductCardHorizontalProps {
     onCompare?: (product: Product) => void;
     onQuickView?: (product: Product) => void;
     onAddToCart?: (product: Product) => void;
+    onProductClick?: () => void;
     isLoading: boolean;
 }
 export const ProductCardHorizontal = ({
@@ -37,6 +38,7 @@ export const ProductCardHorizontal = ({
     onCompare,
     onQuickView,
     onAddToCart,
+    onProductClick,
     isLoading
 }: ProductCardHorizontalProps) => {
     const dict = dictionary.productCard;
@@ -134,6 +136,7 @@ export const ProductCardHorizontal = ({
                 onMouseLeave={() => setIsImageHovered(false)}
                 component={Link}
                 href={productHref}
+                onClick={onProductClick}
                 aria-label={productTitle}
                 sx={{
                     position: 'relative',
@@ -228,6 +231,7 @@ export const ProductCardHorizontal = ({
                 <Typography
                     component={Link}
                     href={productHref}
+                    onClick={onProductClick}
                     variant="subtitle1"
                     sx={{
                         display: '-webkit-box',

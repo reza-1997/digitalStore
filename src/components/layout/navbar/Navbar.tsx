@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 
@@ -30,6 +30,14 @@ import { NavbarActions } from './NavbarActions';
 import type { Category } from '@/src/types';
 import type { Dictionary } from '@/src/lang/dictionary';
 import { getProductListingHref } from '@/src/utils/productLinks';
+
+const subscribeToNotFoundPage = (onChange: () => void) => {
+    window.addEventListener('notFoundPageChange', onChange);
+    return () => window.removeEventListener('notFoundPageChange', onChange);
+};
+
+const getNotFoundPageSnapshot = () =>
+    document.documentElement.dataset.notFoundPage === 'true';
 
 interface NavbarProps {
     lang: 'fa' | 'en';
@@ -70,6 +78,11 @@ export const Navbar = ({
 
     // Hero Slide Background Tone State
     const [isLightSlide, setIsLightSlide] = useState(false);
+    const isNotFoundPage = useSyncExternalStore(
+        subscribeToNotFoundPage,
+        getNotFoundPageSnapshot,
+        () => false
+    );
 
     // Fetch Dynamic Categories via RTK Query
     const {
@@ -155,7 +168,10 @@ export const Navbar = ({
     }, []);
 
     // Determine adaptive text & icon color based on background tone and menu open state
-    const navbarTextColor = open || isLightSlide ? theme.palette.text.primary : '#ffffff';
+    const navbarTextColor =
+        open || isLightSlide || isNotFoundPage
+            ? theme.palette.text.primary
+            : '#ffffff';
 
     // Base action button style
     const actionButtonSx = {

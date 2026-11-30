@@ -1,6 +1,34 @@
+'use client';
+
 import { Box, Container, Typography, Button } from '@mui/material';
+import { useParams } from 'next/navigation';
+import { useEffect } from 'react';
+
+import en from '@/src/lang/en.json';
+import fa from '@/src/lang/fa.json';
 
 export default function NotFound() {
+    const { lang } = useParams<{ lang: 'fa' | 'en' }>();
+    const dictionary = lang === 'fa' ? fa : en;
+
+    useEffect(() => {
+        document.documentElement.dataset.notFoundPage = 'true';
+        window.dispatchEvent(
+            new CustomEvent('notFoundPageChange', {
+                detail: { isNotFound: true },
+            })
+        );
+
+        return () => {
+            delete document.documentElement.dataset.notFoundPage;
+            window.dispatchEvent(
+                new CustomEvent('notFoundPageChange', {
+                    detail: { isNotFound: false },
+                })
+            );
+        };
+    }, []);
+
     return (
         <Box
             component="section"
@@ -29,16 +57,16 @@ export default function NotFound() {
                 </Typography>
 
                 <Typography variant="h5" sx={{ fontWeight: 600, mb: 2 }}>
-                    Page Not Found / صفحه مورد نظر پیدا نشد
+                    {dictionary.notFound.title}
                 </Typography>
 
                 <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
-                    The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
+                    {dictionary.notFound.description}
                 </Typography>
 
                 <Button
                     variant="contained"
-                    href="/"
+                    href={`/${lang}`}
                     sx={{
                         px: 4,
                         py: 1.5,
@@ -46,7 +74,7 @@ export default function NotFound() {
                         borderRadius: 2,
                     }}
                 >
-                    Back to Home / بازگشت به صفحه اصلی
+                    {dictionary.notFound.backToHome}
                 </Button>
             </Container>
         </Box>

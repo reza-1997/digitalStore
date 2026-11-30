@@ -146,7 +146,14 @@ export function BrandsList({
                             <List disablePadding sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
                                 {brandProducts.slice(0, 2).map((product) => {
                                     return (
-                                        <ProductCardHorizontal key={product.slug} dict={dictionary} lang={lang} product={product} isLoading={isProductsLoading} />
+                                        <ProductCardHorizontal
+                                            key={product.slug}
+                                            dict={dictionary}
+                                            lang={lang}
+                                            product={product}
+                                            isLoading={isProductsLoading}
+                                            onProductClick={onClose}
+                                        />
                                     );
                                 })}
                             </List>

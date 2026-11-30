@@ -1,4 +1,9 @@
 {
+    "notFound": {
+        "title": "صفحه مورد نظر پیدا نشد",
+        "description": "صفحه‌ای که به دنبال آن هستید ممکن است حذف شده باشد، نشانی آن تغییر کرده باشد یا موقتاً در دسترس نباشد.",
+        "backToHome": "بازگشت به صفحه اصلی"
+    },
     "navbar": {
         "logo": "فروشگاه دیجیتال",
         "aria": {
@@ -209,6 +214,8 @@
     "productDetails": {
         "description": "توضیحات",
         "specifications": "مشخصات",
+        "relatedProducts": "محصولات مرتبط",
+        "purchasedTogether": "در کنارش خریداری شده",
         "color": "رنگ",
         "quantity": "تعداد",
         "addToCart": "افزودن به سبد خرید",

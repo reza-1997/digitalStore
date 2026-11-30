@@ -1,4 +1,9 @@
 {
+    "notFound": {
+        "title": "Page Not Found",
+        "description": "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.",
+        "backToHome": "Back to Home"
+    },
     "navbar": {
         "logo": "DIGITALSTORE",
         "aria": {
@@ -209,6 +214,8 @@
     "productDetails": {
         "description": "Description",
         "specifications": "Specifications",
+        "relatedProducts": "Related Products",
+        "purchasedTogether": "Frequently Bought Together",
         "color": "Color",
         "quantity": "Quantity",
         "addToCart": "Add to Cart",

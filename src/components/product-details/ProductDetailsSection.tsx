@@ -8,17 +8,23 @@ import type { Product } from '@/src/types';
 import { ProductGallery } from './ProductGallery';
 import { ProductInfo } from './ProductInfo';
 import { ProductDetailsTabs } from './ProductDetailsTabs';
+import { RelatedProducts } from './RelatedProducts';
+import { PurchasedTogether } from './PurchasedTogether';
 
 interface ProductDetailsSectionProps {
     product: Product;
     lang: 'fa' | 'en';
     dict: Dictionary;
+    relatedProducts: Product[];
+    purchasedTogetherProducts: Product[];
 }
 
 export const ProductDetailsSection = ({
     product,
     lang,
     dict,
+    relatedProducts,
+    purchasedTogetherProducts,
 }: ProductDetailsSectionProps) => {
     const isRtl = lang === 'fa';
     const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -55,13 +61,12 @@ export const ProductDetailsSection = ({
             <Grid
                 container
                 spacing={{ xs: 3, lg: 5 }}
-                sx={{ alignItems: 'flex-start' }}
             >
                 <Grid size={{ xs: 12, lg: 7 }}>
                     <Box
                         sx={{
                             position: { lg: 'sticky' },
-                            top: { lg: 90 },
+                            top: { lg: 0 },
                         }}
                     >
                         <ProductGallery
@@ -87,6 +92,16 @@ export const ProductDetailsSection = ({
             </Grid>
             <Divider />
             <ProductDetailsTabs product={product} lang={lang} dict={dict} />
+            <RelatedProducts
+                lang={lang}
+                dict={dict}
+                products={relatedProducts}
+            />
+            <PurchasedTogether
+                lang={lang}
+                dict={dict}
+                products={purchasedTogetherProducts}
+            />
         </Box>
     );
 };
